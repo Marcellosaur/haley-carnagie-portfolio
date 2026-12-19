@@ -146,7 +146,7 @@ export default function Layout() {
       <main
         id="main"
         className={
-          isHome
+          isHome || location.pathname === "/committee"
             ? "flex min-h-0 w-full flex-1 flex-col"
             : "mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:py-10"
         }

@@ -88,7 +88,7 @@ export const reflection = [
 ];
 
 export const guestEssay = [
-  "On Saturday October 31, 2026 a guest speaker came to talk to us about her experience as it related to her Breast Cancer Diagnosis. Based on what she shared it changed my perspective on how cancer diagnosis not only affects the victim but also their families and friends around them. Based on her speech it showed me how her basic day to day life activities were affected, the changes she had to make, the treatment she took etc until she was cured. It also showed me how it affected her daughter who is also a student at UTech and how she had to be strong for her daughter while also going through her diagnosis of",
+  "On Saturday October 31, 2026 a guest speaker came to talk to us about her experience as it related to her Breast Cancer Diagnosis. Based on what she shared it changed my perspective on how cancer diagnosis not only affects the victim but also their families and friends around them. Based on her speech it showed me how her basic day to day life activities were affected, the changes she had to make, the treatment she took etc until she was cured. It also showed me how it affected her daughter who is also a student at UTech and how she had to be strong for her daughter while also going through her diagnosis of breast cancer.",
   "The discussion helped me appreciate the importance of early detection, regular self-examinations and seeking medical attention when something does not feel right. It is extremely crucial that you don't sit around and think about what-ifs, health should never be taken for granted.",
   "Overall, I found the presentation meaningful because it increased my awareness of breast cancer and encouraged me to be more proactive about my health. I also believe the information shared can help me educate others and encourage those around me to take their health seriously.",
 ];
@@ -96,41 +96,48 @@ export const guestEssay = [
 export const committeeEvents = [
   {
     title: "Walkathon",
+    dateLabel: "Oct 31, 2026",
     items: [
       {
         src: "/evidence/walkathon-indemnity.png",
         alt: "Photograph of a signed indemnity form with a facilitator signature.",
         caption: "The signature from one of our facilitators",
         kind: "document",
+        evidenceType: "Permit / Form",
       },
       {
         src: "/evidence/walkathon-facility-form.png",
         alt: "Photograph of the Port Facility Request Form for the 2026 HRM/AISM Seminar Walkathon.",
         caption: "Submission of the Walkathon Form",
         kind: "document",
+        evidenceType: "Permit / Form",
       },
       {
         src: "/evidence/walkathon-approval-email.png",
         alt: "Screenshot of the UTech email approving use of the Front and Back Fields for the HRM/AISM Seminar walking event.",
         caption: "Approval for the event before the time was changed",
         kind: "document",
+        evidenceType: "Official Approval",
       },
       {
         src: "/evidence/walkathon-tent-takedown.png",
         alt: "A person taking down a blue tent on grass beside a campus building.",
         caption: "Assisted with the Take down of the Tent",
         kind: "photo",
+        evidenceType: "On-Site Execution",
       },
     ],
   },
   {
     title: "Graduation Pop Up",
+    dateLabel: "Nov 14–15, 2026",
     items: [
       {
         src: "/evidence/graduation-preparing-drinks.png",
         alt: "Haley Jade Carnagie preparing drinks under a blue tent.",
         caption: "Assisted with Preparations of Items",
         kind: "photo",
+        evidenceType: "On-Site Execution",
       },
       {
         src: "/evidence/graduation-room-setup.png",
@@ -138,11 +145,13 @@ export const committeeEvents = [
         caption:
           "Assisted with the Set Up for the Cheque handing over with the Jamaica Cancer Society",
         kind: "photo",
+        evidenceType: "On-Site Execution",
       },
     ],
   },
   {
     title: "Cake Sale",
+    dateLabel: "Nov 26–27, 2026",
     items: [
       {
         src: "/evidence/cake-sale-permit.png",
@@ -150,12 +159,14 @@ export const committeeEvents = [
         caption:
           "Cake Sale Permit. I went to the necessary departments and got the approvals from the deans",
         kind: "document",
+        evidenceType: "Permit / Form",
       },
       {
         src: "/evidence/cake-sale-packing.png",
         alt: "Haley Jade Carnagie packing cakes for the Cake Sale.",
         caption: "Assisted with the Cakes for the Cake Sale",
         kind: "photo",
+        evidenceType: "On-Site Execution",
       },
     ],
   },

@@ -5,6 +5,9 @@ import Introduction from "./Introduction";
 import Profile from "./Profile";
 import Reflection from "./Reflection";
 
+const sectionClass =
+  "flex min-h-[100svh] scroll-mt-24 flex-col justify-center px-4 py-16";
+
 function HomeHero() {
   const [firstName, ...restOfName] = student.name.split(" ");
   const remainingName = restOfName.join(" ");
@@ -45,23 +48,34 @@ export default function Home() {
   return (
     <>
       <HomeHero />
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-16 px-4 py-8 sm:py-10">
-        <section id="introduction" className="scroll-mt-28">
-          <Introduction />
-        </section>
-        <section id="profile" className="scroll-mt-28">
+      <section
+        id="introduction"
+        className="flex min-h-[100svh] scroll-mt-24 flex-col justify-center bg-[#F4F0EA]"
+      >
+        <Introduction />
+      </section>
+      <section id="profile" className={sectionClass}>
+        <div className="mx-auto w-full max-w-6xl">
           <Profile />
-        </section>
-        <section id="reflection" className="scroll-mt-28">
-          <Reflection />
-        </section>
-        <section id="guest-reflection" className="scroll-mt-28">
-          <GuestReflection />
-        </section>
-        <section id="assignments" className="min-h-[calc(100svh-6rem)] scroll-mt-28">
+        </div>
+      </section>
+      <section
+        id="reflection"
+        className="min-h-[100svh] scroll-mt-24 bg-[#F4F0EA] px-6 py-16 md:py-24"
+      >
+        <Reflection />
+      </section>
+      <section
+        id="guest-reflection"
+        className="min-h-[100svh] scroll-mt-24 bg-[#F4F0EA] px-6 py-16 md:py-24"
+      >
+        <GuestReflection />
+      </section>
+      <section id="assignments" className={sectionClass}>
+        <div className="mx-auto w-full max-w-6xl">
           <Assignments />
-        </section>
-      </div>
+        </div>
+      </section>
     </>
   );
 }
