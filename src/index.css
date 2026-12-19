@@ -4,12 +4,13 @@
 @theme {
   --font-serif: "Libre Baskerville", Georgia, "Times New Roman", serif;
   --font-sans: "Source Sans 3", "Segoe UI", sans-serif;
-  --color-paper: #f3efe7;
+  --color-paper: #f4f0ea;
   --color-ink: #1c2732;
   --color-navy: #1b3a4b;
   --color-pine: #2c5a4e;
   --color-line: #d9d0c3;
   --color-card: #fffcf8;
+  --color-ice: #e7f1f6;
 }
 
 html {
@@ -39,7 +40,8 @@ body {
   line-height: 1.75;
 }
 
-.essay h2 {
+.essay h2,
+.essay h3 {
   margin: 2rem 0 0.75rem;
   font-family: var(--font-serif);
   font-size: 1.35rem;

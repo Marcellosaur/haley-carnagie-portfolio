@@ -1,12 +1,8 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout";
-import Assignments from "./pages/Assignments";
 import Committee from "./pages/Committee";
-import GuestReflection from "./pages/GuestReflection";
 import Home from "./pages/Home";
-import Introduction from "./pages/Introduction";
-import Profile from "./pages/Profile";
-import Reflection from "./pages/Reflection";
+import { sectionRoutes } from "./data/portfolio";
 
 export default function App() {
   return (
@@ -14,12 +10,14 @@ export default function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
-          <Route path="/introduction" element={<Introduction />} />
-          <Route path="/profile" element={<Profile />} />
-          <Route path="/assignments" element={<Assignments />} />
-          <Route path="/reflection" element={<Reflection />} />
           <Route path="/committee" element={<Committee />} />
-          <Route path="/guest-reflection" element={<GuestReflection />} />
+          {sectionRoutes.map((route) => (
+            <Route
+              key={route.path}
+              path={route.path}
+              element={<Navigate to={`/#${route.sectionId}`} replace />}
+            />
+          ))}
         </Route>
       </Routes>
     </BrowserRouter>

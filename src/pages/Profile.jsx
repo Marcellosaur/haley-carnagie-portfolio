@@ -3,14 +3,14 @@ import { student } from "../data/portfolio";
 export default function Profile() {
   return (
     <article className="mx-auto max-w-3xl">
-      <h1 className="font-serif text-3xl text-navy">Updated LinkedIn Profile</h1>
+      <h2 className="font-serif text-3xl text-navy">Updated LinkedIn Profile</h2>
       <div className="mt-6 rounded-3xl border border-line bg-card p-6 shadow-sm">
         <img
           src={student.photo.src}
           alt={student.photo.alt}
           className="h-28 w-28 rounded-full object-cover"
         />
-        <h2 className="mt-4 font-serif text-2xl text-navy">{student.name}</h2>
+        <h3 className="mt-4 font-serif text-2xl text-navy">{student.name}</h3>
         <p className="mt-2 text-lg leading-relaxed">{student.program}</p>
         <p className="mt-2 text-base">Student ID: {student.id}</p>
         <a
