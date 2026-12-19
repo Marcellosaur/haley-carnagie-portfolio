@@ -18,7 +18,6 @@ export const student = {
 
 export const navItems = [
   { to: "/#introduction", label: "Introduction", sectionId: "introduction" },
-  { to: "/#profile", label: "LinkedIn Profile", sectionId: "profile" },
   { to: "/#reflection", label: "Reflection on Learning", sectionId: "reflection" },
   {
     to: "/#guest-reflection",
@@ -31,7 +30,6 @@ export const navItems = [
 
 export const sectionRoutes = [
   { path: "/introduction", sectionId: "introduction" },
-  { path: "/profile", sectionId: "profile" },
   { path: "/reflection", sectionId: "reflection" },
   { path: "/guest-reflection", sectionId: "guest-reflection" },
   { path: "/assignments", sectionId: "assignments" },
