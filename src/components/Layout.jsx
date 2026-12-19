@@ -1,8 +1,9 @@
-import { useState } from "react";
-import { NavLink, Outlet, useLocation } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { navItems, student } from "../data/portfolio";
+import utechLogo from "../assets/utech-logo-removebg.png";
 
-function linkClass({ isActive }) {
+function linkClass(isActive) {
   return [
     "rounded-md px-3 py-2 text-sm font-semibold no-underline transition",
     isActive
@@ -13,8 +14,75 @@ function linkClass({ isActive }) {
 
 export default function Layout() {
   const [open, setOpen] = useState(false);
-  const { pathname } = useLocation();
-  const isHome = pathname === "/";
+  const [activeSection, setActiveSection] = useState("");
+  const location = useLocation();
+  const navigate = useNavigate();
+  const isHome = location.pathname === "/";
+
+  useEffect(() => {
+    if (!isHome) {
+      window.scrollTo({ top: 0, behavior: "auto" });
+      return undefined;
+    }
+
+    const sectionIds = navItems
+      .map((item) => item.sectionId)
+      .filter(Boolean);
+
+    const updateActiveSection = () => {
+      const offset = 120;
+      let current = "";
+
+      for (const id of sectionIds) {
+        const section = document.getElementById(id);
+        if (section && section.getBoundingClientRect().top - offset <= 0) {
+          current = id;
+        }
+      }
+
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 4;
+      if (atBottom) {
+        current = sectionIds[sectionIds.length - 1] ?? current;
+      }
+
+      setActiveSection(current);
+    };
+
+    const hashId = location.hash.replace("#", "");
+    if (hashId) {
+      requestAnimationFrame(() => {
+        document.getElementById(hashId)?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      });
+    } else if (location.key !== "default") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    updateActiveSection();
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    window.addEventListener("resize", updateActiveSection);
+
+    return () => {
+      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("resize", updateActiveSection);
+    };
+  }, [isHome, location.hash, location.key]);
+
+  function handleLogoClick(event) {
+    setOpen(false);
+
+    if (isHome) {
+      event.preventDefault();
+      if (location.hash) {
+        navigate("/", { replace: true });
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -25,13 +93,19 @@ export default function Layout() {
         Skip to content
       </a>
 
-      <header className="relative bg-navy text-white">
+      <header className="sticky top-0 z-50 bg-navy text-white">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4">
-          <NavLink to="/" end className="text-white no-underline" onClick={() => setOpen(false)}>
-            <p className="font-serif text-lg leading-tight">{student.name}</p>
-            <p className="text-sm text-white/80">
-              {student.id} · {student.course}
-            </p>
+          <NavLink
+            to="/"
+            end
+            className="inline-flex items-center no-underline"
+            onClick={handleLogoClick}
+          >
+            <img
+              src={utechLogo}
+              alt="University of Technology, Jamaica"
+              className="h-16 w-auto"
+            />
           </NavLink>
 
           <button
@@ -47,19 +121,24 @@ export default function Layout() {
           <nav
             id="site-nav"
             aria-label="Portfolio sections"
-            className={`${open ? "flex" : "hidden"} absolute left-0 right-0 top-[4.75rem] z-40 flex-col gap-1 bg-navy px-4 py-3 lg:static lg:flex lg:flex-row lg:flex-wrap lg:items-center lg:justify-end lg:bg-transparent lg:p-0`}
+            className={`${open ? "flex" : "hidden"} absolute left-0 right-0 top-full z-40 flex-col gap-1 bg-navy px-4 py-3 lg:static lg:flex lg:flex-row lg:flex-wrap lg:items-center lg:justify-end lg:bg-transparent lg:p-0`}
           >
-            {navItems.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                className={linkClass}
-                onClick={() => setOpen(false)}
-                end={item.to === "/"}
-              >
-                {item.label}
-              </NavLink>
-            ))}
+            {navItems.map((item) => {
+              const isActive = item.sectionId
+                ? isHome && activeSection === item.sectionId
+                : location.pathname === "/committee";
+
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className={linkClass(isActive)}
+                  onClick={() => setOpen(false)}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </nav>
         </div>
       </header>
