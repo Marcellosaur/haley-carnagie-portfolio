@@ -18,6 +18,7 @@ export default function App() {
               element={<Navigate to={`/#${route.sectionId}`} replace />}
             />
           ))}
+          <Route path="/profile" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>
     </BrowserRouter>

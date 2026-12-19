@@ -13,8 +13,22 @@
   --color-ice: #e7f1f6;
 }
 
+:root {
+  --navy: #1b3a4b;
+  --navy-dark: #12293a;
+  --pale-blue: #eaf1f8;
+  --accent: #0a66c2; /* LinkedIn blue, used for the primary CTA */
+  --text: #1b3a4b;
+  --text-muted: #4a6272;
+  --radius: 14px;
+}
+
 html {
   scroll-behavior: smooth;
+}
+
+#seminar-assignments {
+  scroll-margin-top: 88px;
 }
 
 body {
