@@ -40,7 +40,8 @@ body {
   line-height: 1.75;
 }
 
-.essay h2 {
+.essay h2,
+.essay h3 {
   margin: 2rem 0 0.75rem;
   font-family: var(--font-serif);
   font-size: 1.35rem;

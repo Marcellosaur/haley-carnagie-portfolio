@@ -17,13 +17,24 @@ export const student = {
 };
 
 export const navItems = [
-  { to: "/", label: "Home" },
-  { to: "/introduction", label: "Introduction" },
-  { to: "/profile", label: "LinkedIn Profile" },
-  { to: "/assignments", label: "Seminar Assignments" },
-  { to: "/reflection", label: "Reflection on Learning" },
+  { to: "/#introduction", label: "Introduction", sectionId: "introduction" },
+  { to: "/#profile", label: "LinkedIn Profile", sectionId: "profile" },
+  { to: "/#reflection", label: "Reflection on Learning", sectionId: "reflection" },
+  {
+    to: "/#guest-reflection",
+    label: "Guest Presenter Essay",
+    sectionId: "guest-reflection",
+  },
+  { to: "/#assignments", label: "Seminar Assignments", sectionId: "assignments" },
   { to: "/committee", label: "Logistics Committee" },
-  { to: "/guest-reflection", label: "Guest Presenter Essay" },
+];
+
+export const sectionRoutes = [
+  { path: "/introduction", sectionId: "introduction" },
+  { path: "/profile", sectionId: "profile" },
+  { path: "/reflection", sectionId: "reflection" },
+  { path: "/guest-reflection", sectionId: "guest-reflection" },
+  { path: "/assignments", sectionId: "assignments" },
 ];
 
 export const seminarObjectives = [

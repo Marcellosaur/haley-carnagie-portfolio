@@ -1,13 +1,18 @@
 import { student } from "../data/portfolio";
+import Assignments from "./Assignments";
+import GuestReflection from "./GuestReflection";
+import Introduction from "./Introduction";
+import Profile from "./Profile";
+import Reflection from "./Reflection";
 
-export default function Home() {
+function HomeHero() {
   const [firstName, ...restOfName] = student.name.split(" ");
   const remainingName = restOfName.join(" ");
   const programLine = student.program.split(",")[0];
 
   return (
-    <section className="grid flex-1 md:min-h-0 md:grid-cols-2">
-      <div className="relative min-h-[58vh] bg-white md:h-full md:min-h-0">
+    <section className="grid min-h-[calc(100svh-6rem)] md:grid-cols-2">
+      <div className="relative min-h-[58vh] bg-white md:min-h-full">
         <img
           src={student.photo.src}
           alt={student.photo.alt}
@@ -15,12 +20,11 @@ export default function Home() {
         />
       </div>
 
-      <div className="flex min-h-[52vh] flex-col items-center justify-center bg-ice px-6 py-16 text-center text-navy sm:px-10 md:min-h-0 md:py-20">
+      <div className="flex min-h-[52vh] flex-col items-center justify-center bg-ice px-6 py-16 text-center text-navy sm:px-10 md:min-h-full md:py-20">
         <h1 className="max-w-full font-sans text-[clamp(2rem,4.6vw,3.6rem)] font-bold uppercase leading-[0.95] tracking-[0.04em]">
           <span className="block">{firstName}</span>
           <span className="mt-2 block">{remainingName}</span>
         </h1>
-
 
         <div className="mt-8 space-y-1 text-sm leading-relaxed sm:text-base">
           <p>{programLine}</p>
@@ -34,5 +38,30 @@ export default function Home() {
         </h3>
       </div>
     </section>
+  );
+}
+
+export default function Home() {
+  return (
+    <>
+      <HomeHero />
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-16 px-4 py-8 sm:py-10">
+        <section id="introduction" className="scroll-mt-28">
+          <Introduction />
+        </section>
+        <section id="profile" className="scroll-mt-28">
+          <Profile />
+        </section>
+        <section id="reflection" className="scroll-mt-28">
+          <Reflection />
+        </section>
+        <section id="guest-reflection" className="scroll-mt-28">
+          <GuestReflection />
+        </section>
+        <section id="assignments" className="min-h-[calc(100svh-6rem)] scroll-mt-28">
+          <Assignments />
+        </section>
+      </div>
+    </>
   );
 }
