@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { NavLink, Outlet } from "react-router-dom";
+import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { navItems, student } from "../data/portfolio";
 
 function linkClass({ isActive }) {
@@ -13,6 +13,8 @@ function linkClass({ isActive }) {
 
 export default function Layout() {
   const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+  const isHome = pathname === "/";
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -62,7 +64,14 @@ export default function Layout() {
         </div>
       </header>
 
-      <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:py-10">
+      <main
+        id="main"
+        className={
+          isHome
+            ? "flex min-h-0 w-full flex-1 flex-col"
+            : "mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:py-10"
+        }
+      >
         <Outlet />
       </main>
 

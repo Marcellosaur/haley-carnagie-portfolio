@@ -1,61 +1,38 @@
-import { Link } from "react-router-dom";
-import { navItems, seminarObjectives, student } from "../data/portfolio";
+import { student } from "../data/portfolio";
 
 export default function Home() {
-  const sections = navItems.filter((item) => item.to !== "/");
+  const [firstName, ...restOfName] = student.name.split(" ");
+  const remainingName = restOfName.join(" ");
+  const programLine = student.program.split(",")[0];
 
   return (
-    <div className="space-y-10">
-      <section className="grid items-center gap-8 rounded-3xl border border-line bg-card p-6 shadow-sm md:grid-cols-[240px_1fr] md:p-8">
+    <section className="grid flex-1 md:min-h-0 md:grid-cols-2">
+      <div className="relative min-h-[58vh] bg-white md:h-full md:min-h-0">
         <img
           src={student.photo.src}
           alt={student.photo.alt}
-          className="mx-auto w-full max-w-[240px] rounded-2xl object-cover"
+          className="absolute inset-0 h-full w-full object-cover object-[center_18%]"
         />
-        <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-pine">
-            Seminar 1 e-portfolio
-          </p>
-          <h1 className="mt-2 font-serif text-3xl leading-tight text-navy sm:text-4xl">
-            {student.name}
-          </h1>
-          <p className="mt-3 text-lg leading-relaxed">{student.program}</p>
-          <p className="mt-2 text-base leading-relaxed">
-            {student.committee}. {student.role}.
-          </p>
-          <p className="mt-2 text-base">
-            {student.university} · {student.course}
-          </p>
+      </div>
+
+      <div className="flex min-h-[52vh] flex-col items-center justify-center bg-ice px-6 py-16 text-center text-navy sm:px-10 md:min-h-0 md:py-20">
+        <h1 className="max-w-full font-sans text-[clamp(2rem,4.6vw,3.6rem)] font-bold uppercase leading-[0.95] tracking-[0.04em]">
+          <span className="block">{firstName}</span>
+          <span className="mt-2 block">{remainingName}</span>
+        </h1>
+
+
+        <div className="mt-8 space-y-1 text-sm leading-relaxed sm:text-base">
+          <p>{programLine}</p>
+          <p>{student.university}</p>
+          {/* <p>{student.course}</p> */}
         </div>
-      </section>
 
-      <section>
-        <h2 className="font-serif text-2xl text-navy">Portfolio sections</h2>
-        <p className="mt-2 max-w-3xl text-lg leading-relaxed">
-          Each section below is one part of the Seminar 1 portfolio.
-        </p>
-        <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-          {sections.map((item) => (
-            <li key={item.to}>
-              <Link
-                to={item.to}
-                className="block rounded-2xl border border-line bg-card px-5 py-4 text-lg font-semibold text-navy no-underline shadow-sm hover:border-pine"
-              >
-                {item.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="rounded-3xl border border-line bg-card p-6">
-        <h2 className="font-serif text-2xl text-navy">Seminar 1 objectives</h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 text-base leading-relaxed">
-          {seminarObjectives.map((objective) => (
-            <li key={objective}>{objective}</li>
-          ))}
-        </ol>
-      </section>
-    </div>
+        <h3 className="mt-14 text-2xl font-semibold tracking-tight sm:mt-16 sm:text-3xl">
+          {/* {student.committee} */}
+          Passion Builds Success
+        </h3>
+      </div>
+    </section>
   );
 }

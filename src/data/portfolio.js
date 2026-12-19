@@ -1,9 +1,9 @@
 export const student = {
-  name: "Haley Jade Carnagie",
+  name: "Haley Carnagie",
   shortName: "Haley Carnagie",
   id: "2101611",
   program:
-    "Final-year Business Administration, major in Human Resource Management, minor in International Business",
+    "Business Administration, major in Human Resource Management, minor in International Business",
   course: "HRM 4006 & AISM 4015",
   university: "University of Technology, Jamaica",
   committee: "Logistics Committee",
