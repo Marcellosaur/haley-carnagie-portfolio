@@ -1,4 +1,4 @@
-import { student } from "../data/portfolio";
+import { introduction, student } from "../data/portfolio";
 
 const events = [
   { date: "Oct 31", name: "Walkathon" },
@@ -31,26 +31,10 @@ export default function Introduction() {
         <h2 className="mt-3 font-serif text-4xl text-[#1E293B] md:text-5xl">
           Hi, I’m Haley Jade Carnagie.
         </h2>
-        <p className="mt-4 max-w-[65ch] text-lg leading-relaxed text-[#1E293B]">
-          Final-year Business Administration student specializing in Human Resource
-          Management & International Business.
-        </p>
         <div className="mt-5 max-w-[65ch] space-y-4 text-base leading-relaxed text-[#334155]">
-          <p>
-            This portfolio records my contribution to the HRM/AISM Seminar 1
-            course, where students collaborate, plan events, and work toward a
-            shared financial target.
-          </p>
-          <p>
-            On the Logistics Committee, I managed inter-departmental
-            communications and coordinated permits so they were signed and
-            delivered to the necessary departments.
-          </p>
-          <p>
-            That work developed my teamwork, accountability, and event-planning
-            skills, which this portfolio traces through the seminar’s three
-            major fundraisers.
-          </p>
+          {introduction.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
         </div>
 
         <div className="mt-8 border-t border-[#DCD2C4] pt-6">

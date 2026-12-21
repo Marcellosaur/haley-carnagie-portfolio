@@ -19,6 +19,7 @@ export default function App() {
             />
           ))}
           <Route path="/profile" element={<Navigate to="/" replace />} />
+          <Route path="/assignments" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>
     </BrowserRouter>

@@ -24,7 +24,6 @@ export const navItems = [
     label: "Guest Presenter Essay",
     sectionId: "guest-reflection",
   },
-  { to: "/#assignments", label: "Seminar Assignments", sectionId: "assignments" },
   { to: "/committee", label: "Logistics Committee" },
 ];
 
@@ -32,7 +31,6 @@ export const sectionRoutes = [
   { path: "/introduction", sectionId: "introduction" },
   { path: "/reflection", sectionId: "reflection" },
   { path: "/guest-reflection", sectionId: "guest-reflection" },
-  { path: "/assignments", sectionId: "assignments" },
 ];
 
 export const seminarObjectives = [
@@ -49,6 +47,7 @@ export const introduction = [
   "My name is Haley Jade Carnagie, a final year business administration student pursuing a major in Human Resource Management with a minor in International Business. The HRM/AISM seminar is a final year course that teaches students how to collaborate with each other and plan events to reach the financial target. The module also serves as a guide to help students integrate into the workforce with practical knowledge necessary for their career paths.",
   "This portfolio is one of the final pieces for the module and serves as a memory book to highlight my collection of work and contribution that I made throughout the seminar. It will highlight my role within the Logistics committee along with the professional development I made throughout Seminar 1. Being in the logistics committee my role was to be in charge of communication as it related to getting the permits signed and dropped off at the necessary departments, this role helped to broaden my knowledge and acknowledge just how much planning and preparations along with the sacrifices that goes into the events. The portfolio will also highlight three major events that took place this year- the walkathon that took place on October 31, the Graduation Popup that took place on November 14 and 15 and finally the Cake Sale that took place on November 26 and 27.",
   "Those three events were set to generate at least 3.5 million into profits and served as the seminar's biggest fundraisers, however, the amount of work that went into those three events was a lot. This portfolio will highlight all the steps that were made for each event and how it developed my way of thinking and team working skills.",
+  "The portfolio will also include my reflections and participation that I made within the seminar body along with a valuable lesson that was learnt from a breast cancer survivor. This was one of the valuable guest speaker session that provided meaningful insights into health awareness."
 ];
 
 export const reflection = [

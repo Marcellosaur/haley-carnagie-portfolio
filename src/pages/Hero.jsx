@@ -48,7 +48,7 @@ export default function Hero() {
               <LinkedInIcon />
               Connect on LinkedIn
             </a>
-            <a className="hero__button hero__button--secondary" href="#seminar-assignments">
+            <a className="hero__button hero__button--secondary" href="#introduction">
               View my work
             </a>
           </div>
